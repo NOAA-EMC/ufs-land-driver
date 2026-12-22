@@ -8,22 +8,25 @@
 #   C768 :  ~? minutes per year (128 tasks), monthly restarts
 #   C1152: ~30 minutes per year (128 tasks), monthly restarts
 #
-#SBATCH --ntasks=4
+#SBATCH --partition=u1-service
+#SBATCH --ntasks=64
 #
 #SBATCH -q batch
 #
-#SBATCH --time=0:10:00
+#SBATCH --time=0:30:00
 #
 #SBATCH --account=fv3-cpu
 #
 #SBATCH --job-name=UFS-Land
+#SBATCH -o spinup_%j.out
+#SBATCH --open-mode=truncate
 #
 #SBATCH --chdir=.
 
 ################################################################
 # case resolution: C96.mx100/C192.mx100/C192.mx025/C384.mx025/C768.mx025/C1152.mx025
 
-case_resolution="C96.mx100"
+case_resolution="C192.mx025"
 
 ################################################################
 # case name: results will go in directory $case_resolution_$case_name
@@ -41,11 +44,13 @@ case_type="monthly_restart"
 
 simulation_start="1980-01-01 00:00:00"
 cold_start_date="1979-12-31_23:00:00"    # one timestep before simulation_start
+cold_start_label=".SMspin"               # extra string to add in cold start filename
 
 ################################################################
 # restart date: leave blank if not a restart [yyyy-mm-dd hh:mm:ss]
 
 restart_date=""
+restart_path=""
 
 ################################################################
 # simulation end: end date [yyyy-mm-dd hh:mm:ss]
@@ -54,8 +59,10 @@ simulation_end="2025-09-01 00:00:00"
 
 ################################################################
 # input data base directory, where static/init/datm live
+# vector_inputs_label: extra string to add to vector_inputs directory
 
 input_directory="/scratch4/NCEPDEV/land/data/ufs-land-driver/"
+vector_inputs_label=".soilgrids"
 
 ################################################################
 # data atmosphere source: ERA5
@@ -94,6 +101,26 @@ surface_evap_resistance_option=4
 glacier_option=2
 tq_diagnostic_option=2
 
+################################################################
+# forcing names:
+#  for example: precipitation_bilinear, precipitation_neareststod
+#  default ERA5
+#   forcing_name_precipitation     = "precipitation_bilinear"
+#   forcing_name_temperature       = "temperature"
+#   forcing_name_specific_humidity = "specific_humidity"
+#   forcing_name_wind_speed        = "wind_speed"
+#   forcing_name_pressure          = "surface_pressure"
+#   forcing_name_sw_radiation      = "solar_radiation"
+#   forcing_name_lw_radiation      = "longwave_radiation"
+#  to get GFS-adjusted ERA5, append "_GFSadj" to the ERA5 names (only C192.mx025)
+
+forcing_name_precipitation="precipitation_bilinear"
+forcing_name_temperature="temperature"
+forcing_name_specific_humidity="specific_humidity"
+forcing_name_wind_speed="wind_speed"
+forcing_name_pressure="surface_pressure"
+forcing_name_sw_radiation="solar_radiation"
+forcing_name_lw_radiation="longwave_radiation"
 
 ################################################################
 ################################################################
@@ -151,15 +178,52 @@ if [[ $restart_date = "" ]]; then
 else
   restart_simulation=".true."
 fi
-echo "$restart_simulation"
+
+if [[ $datm_source = "ERA5" ]] || [[ $datm_source = "CORe" ]] || [[ $datm_source = "GFS" ]]; then 
+  forcing_timestep_seconds=3600
+  forcing_type="dd_1h"
+  forcing_time_solar="instantaneous"
+elif [ $datm_source = "CORe_monthly" ]; then 
+  forcing_timestep_seconds=10800
+  forcing_type="mm_3h"
+  forcing_time_solar="period_average"
+else
+  echo "ERROR: unknown $datm_source"
+  exit 3
+fi
 
 ################################################################
 # start namelist generation
 
-static_file="${input_directory}vector_inputs/${case_resolution}/ufs-land_${case_resolution}_hr3_static_fields.nc"
-init_file="${input_directory}cold_start/${case_resolution}/ERA5-${case_resolution}_hr3_cold_start_$cold_start_date.nc"
-forcing_dir="${input_directory}datm/ERA5/${case_resolution}"
-forcing_filename_preamble="ERA5-${case_resolution}_hr3_datm_"
+static_file="${input_directory}vector_inputs/${case_resolution}${vector_inputs_label}/ufs-land_${case_resolution}_static_fields.nc"
+
+if [ -e $static_file ]; then 
+  echo "using static_file: $static_file"
+else
+  echo "ERROR: missing static_file: $static_file"
+  exit
+fi
+
+if [[ ! $restart_simulation ]]; then
+  init_file="${input_directory}cold_start/${case_resolution}/${datm_source}-${case_resolution}_cold_start_${cold_start_date}${cold_start_label}.nc"
+
+  if [ -e $init_file ]; then 
+    echo "using init_file: $init_file"
+  else
+    echo "ERROR: missing init_file: $init_file"
+    exit
+  fi
+fi
+
+forcing_dir="${input_directory}datm/${datm_source}/${case_resolution}"
+forcing_filename_preamble="${datm_source}-${case_resolution}_datm_"
+
+if [ -d $forcing_dir ]; then 
+  echo "using forcing_dir: $forcing_dir"
+else
+  echo "ERROR: missing forcing_dir: $forcing_dir"
+  exit
+fi
 
 sed -i "s,<static_file>,${static_file},g" ufs-land.namelist
 sed -i "s,<init_file>,${init_file},g" ufs-land.namelist
@@ -188,10 +252,24 @@ sed -i "s/<thermal_roughness_scheme_option>/$thermal_roughness_scheme_option/g" 
 sed -i "s/<surface_evap_resistance_option>/$surface_evap_resistance_option/g" ufs-land.namelist
 sed -i "s/<glacier_option>/$glacier_option/g" ufs-land.namelist
 sed -i "s/<tq_diagnostic_option>/$tq_diagnostic_option/g" ufs-land.namelist
-sed -i "s/<forcing_filename_preamble>/$forcing_filename_preamble/g" ufs-land.namelist
+sed -i "s/<forcing_timestep_seconds>/$forcing_timestep_seconds/g" ufs-land.namelist
+sed -i "s,<forcing_type>,$forcing_type,g" ufs-land.namelist
+sed -i "s,<forcing_filename_preamble>,$forcing_filename_preamble,g" ufs-land.namelist
+sed -i "s,<forcing_time_solar>,$forcing_time_solar,g" ufs-land.namelist
+sed -i "s,<forcing_name_precipitation>,$forcing_name_precipitation,g" ufs-land.namelist
+sed -i "s,<forcing_name_temperature>,$forcing_name_temperature,g" ufs-land.namelist
+sed -i "s,<forcing_name_specific_humidity>,$forcing_name_specific_humidity,g" ufs-land.namelist
+sed -i "s,<forcing_name_wind_speed>,$forcing_name_wind_speed,g" ufs-land.namelist
+sed -i "s,<forcing_name_pressure>,$forcing_name_pressure,g" ufs-land.namelist
+sed -i "s,<forcing_name_sw_radiation>,$forcing_name_sw_radiation,g" ufs-land.namelist
+sed -i "s,<forcing_name_lw_radiation>,$forcing_name_lw_radiation,g" ufs-land.namelist
 
-if [ $restart_regrid != "" ]; then
-  ln -sf ${restart_regrid_path}${restart_regrid}/ufs_land_restart.${restart_regrid}_hr3.${restart_regrid_date}.nc ufs_land_restart.${restart_regrid_date}.nc
+if [[ $restart_regrid != "" ]]; then
+  ln -sf ${restart_regrid_path}${restart_regrid}/ufs_land_restart.${restart_regrid}.${restart_regrid_date}.nc ufs_land_restart.${restart_regrid_date}.nc
+fi
+
+if [[ $restart_simulation ]]; then
+  cp ${restart_path} .
 fi
 
 cp ../../../../ccpp-physics/physics/SFC_Models/Land/Noahmp/noahmptable.tbl .
