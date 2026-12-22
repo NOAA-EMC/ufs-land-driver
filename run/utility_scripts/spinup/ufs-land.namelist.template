@@ -68,20 +68,20 @@
 /
 
 &forcing
- forcing_timestep_seconds       = 3600
+ forcing_timestep_seconds       = <forcing_timestep_seconds>
  forcing_regrid                 = "none"
  forcing_regrid_weights_filename= ""
- forcing_type                   = "dd_1h"
+ forcing_type                   = "<forcing_type>"
  forcing_filename               = "<forcing_filename_preamble>"
- forcing_interp_solar           = "zenith"          ! zenith or linear
- forcing_time_solar             = "period_average"  ! period_average or instantaneous
- forcing_name_precipitation     = "precipitation"
- forcing_name_temperature       = "temperature"
- forcing_name_specific_humidity = "specific_humidity"
- forcing_name_wind_speed        = "wind_speed"
- forcing_name_pressure          = "surface_pressure"
- forcing_name_sw_radiation      = "solar_radiation"
- forcing_name_lw_radiation      = "longwave_radiation"
+ forcing_interp_solar           = "zenith"               ! zenith or linear
+ forcing_time_solar             = "<forcing_time_solar>" ! period_average or instantaneous
+ forcing_name_precipitation     = "<forcing_name_precipitation>"
+ forcing_name_temperature       = "<forcing_name_temperature>"
+ forcing_name_specific_humidity = "<forcing_name_specific_humidity>"
+ forcing_name_wind_speed        = "<forcing_name_wind_speed>"
+ forcing_name_pressure          = "<forcing_name_pressure>"
+ forcing_name_sw_radiation      = "<forcing_name_sw_radiation>"
+ forcing_name_lw_radiation      = "<forcing_name_lw_radiation>"
 /
 
 &io
