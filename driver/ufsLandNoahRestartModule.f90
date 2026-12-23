@@ -6,7 +6,7 @@ module ufsLandNoahRestartModule
 
   type, public :: noah_restart_type
 
-    character*256    :: filename
+    character(len=256) :: filename
 
   contains
 
@@ -30,7 +30,7 @@ contains
   type(namelist_type)  :: namelist
   type(noah_type)      :: noah
   double precision     :: now_time
-  character*19     :: nowdate    ! current date
+  character(len=19)    :: nowdate    ! current date
   integer          :: yyyy,mm,dd,hh,nn,ss
   integer :: ncid, dimid, varid, status
   integer :: dim_id_time, dim_id_loc, dim_id_soil, dim_id_date

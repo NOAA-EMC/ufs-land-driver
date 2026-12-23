@@ -17,9 +17,9 @@ type :: int1d
   logical                           :: monthly_mean_flag = .false. ! 
   logical                           :: solar_noon_flag   = .false. ! 
   logical                           :: diurnal_flag      = .false. ! 
-  character*128                     :: name                        ! 
-  character*128                     :: long_name                   ! 
-  character*128                     :: units                       ! 
+  character(len=256)                :: name                        ! 
+  character(len=256)                :: long_name                   ! 
+  character(len=256)                :: units                       ! 
   
 end type int1d
 
@@ -36,9 +36,9 @@ type :: real1d
   logical                           :: monthly_mean_flag = .false. ! 
   logical                           :: solar_noon_flag   = .false. ! 
   logical                           :: diurnal_flag      = .false. ! 
-  character*128                     :: name                        ! 
-  character*128                     :: long_name                   ! 
-  character*128                     :: units                       ! 
+  character(len=256)                :: name                        ! 
+  character(len=256)                :: long_name                   ! 
+  character(len=256)                :: units                       ! 
   
 end type real1d
 
@@ -55,9 +55,9 @@ type :: int2d
   logical                           :: monthly_mean_flag = .false. ! 
   logical                           :: solar_noon_flag   = .false. ! 
   logical                           :: diurnal_flag      = .false. ! 
-  character*128                     :: name                        ! 
-  character*128                     :: long_name                   ! 
-  character*128                     :: units                       ! 
+  character(len=256)                :: name                        ! 
+  character(len=256)                :: long_name                   ! 
+  character(len=256)                :: units                       ! 
   
 end type int2d
 
@@ -74,9 +74,9 @@ type :: real2d
   logical                           :: monthly_mean_flag = .false. ! 
   logical                           :: solar_noon_flag   = .false. ! 
   logical                           :: diurnal_flag      = .false. ! 
-  character*128                     :: name                        ! 
-  character*128                     :: long_name                   ! 
-  character*128                     :: units                       ! 
+  character(len=256)                :: name                        ! 
+  character(len=256)                :: long_name                   ! 
+  character(len=256)                :: units                       ! 
   
 end type real2d
 

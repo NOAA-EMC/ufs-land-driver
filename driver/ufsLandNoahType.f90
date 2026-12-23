@@ -22,7 +22,7 @@ type :: noah_static_type
   integer                 ::   isot       ! sfc soil type data source zobler or statsgo
   integer                 ::   ivegsrc    ! sfc veg type data source umd or igbp
   logical                 ::   lheatstrg  ! flag for canopy heat storage parameterization  1
-  character(len=128)      ::   errmsg     ! error messaging added to ccpp
+  character(len=2048)     ::   errmsg     ! error messaging added to ccpp
   integer                 ::   errflg     ! error messaging added to ccpp
   real(kind=kind_phys)    ::   pertvegf
 

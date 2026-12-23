@@ -6,15 +6,15 @@ module ufsLandIOModule
 
   type, public :: output_type
 
-    character*256    :: filename
-    character*256    :: filename_daily_mean
-    character*256    :: filename_monthly_mean
-    character*256    :: filename_diurnal
-    character*256    :: filename_solar_noon
-    integer          :: output_counter
-    integer          :: daily_mean_count = 0
-    integer          :: monthly_mean_count = 0
-    integer          :: diurnal_count = 0
+    character(len=256) :: filename
+    character(len=256) :: filename_daily_mean
+    character(len=256) :: filename_monthly_mean
+    character(len=256) :: filename_diurnal
+    character(len=256) :: filename_solar_noon
+    integer            :: output_counter
+    integer            :: daily_mean_count = 0
+    integer            :: monthly_mean_count = 0
+    integer            :: diurnal_count = 0
 
   contains
 
@@ -47,7 +47,7 @@ contains
   type(noah_type)      :: noah
   type (forcing_type)  :: forcing
   double precision     :: now_time
-  character*19     :: nowdate    ! current date
+  character(len=19)    :: nowdate    ! current date
   integer          :: yyyy,mm,dd,hh,nn,ss
   integer :: ncid, varid, status
   integer :: dim_id_time, dim_id_loc, dim_id_soil, dim_id_date
@@ -587,7 +587,7 @@ contains
   type(namelist_type)  :: namelist
   type(noahmp_type)    :: noahmp
   double precision     :: now_time
-  character*19     :: nowdate    ! current date
+  character(len=19)    :: nowdate    ! current date
   integer          :: yyyy,mm,dd,hh,nn,ss
   integer :: ncid, varid, status
   integer :: dim_id_time, dim_id_loc, dim_id_soil, dim_id_snow, dim_id_snso, dim_id_date, dim_id_rad
@@ -687,7 +687,7 @@ contains
   type(namelist_type)  :: namelist
   type(noahmp_type)    :: noahmp
   double precision     :: now_time
-  character*19     :: nowdate    ! current date
+  character(len=19)    :: nowdate    ! current date
   logical          :: end_of_day
   integer          :: yyyy,mm,dd,hh,nn,ss
   integer :: ncid, varid, status
@@ -796,7 +796,7 @@ contains
   type(namelist_type)  :: namelist
   type(noahmp_type)    :: noahmp
   double precision     :: now_time
-  character*19     :: nowdate    ! current date
+  character(len=19)    :: nowdate    ! current date
   logical          :: end_of_month
   integer          :: yyyy,mm,dd,hh,nn,ss
   integer :: ncid, varid, status
@@ -904,7 +904,7 @@ contains
   type(namelist_type)  :: namelist
   type(noahmp_type)    :: noahmp
   double precision     :: now_time
-  character*19     :: nowdate    ! current date
+  character(len=19)    :: nowdate    ! current date
   logical          :: end_of_month
   integer          :: yyyy,mm,dd,hh,nn,ss
   integer :: ncid, varid, status
@@ -1015,7 +1015,7 @@ contains
   type(namelist_type)  :: namelist
   type(noahmp_type)    :: noahmp
   double precision     :: now_time
-  character*19     :: nowdate    ! current date
+  character(len=19)    :: nowdate    ! current date
   logical          :: end_of_day
   integer          :: yyyy,mm,dd,hh,nn,ss
   integer :: ncid, varid, status

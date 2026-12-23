@@ -2433,13 +2433,13 @@ contains
     character(len=*)   :: in_name
     character(len=*)   :: in_longname
     character(len=*)   :: in_units
-    character(len=128) :: output_names(200)
-    character(len=128) :: daily_mean_names(200)
-    character(len=128) :: monthly_mean_names(200)
-    character(len=128) :: diurnal_names(200)
+    character(len=256) :: output_names(200)
+    character(len=256) :: daily_mean_names(200)
+    character(len=256) :: monthly_mean_names(200)
+    character(len=256) :: diurnal_names(200)
     integer            :: num_diurnal
-    character(len=128) :: solar_noon_names(200)
-    character(len=128) :: restart_names(200)
+    character(len=256) :: solar_noon_names(200)
+    character(len=256) :: restart_names(200)
     
     allocate(indata%data (vector_length))
     indata%data       = huge(1)
@@ -2505,13 +2505,13 @@ contains
     character(len=*)   :: in_name
     character(len=*)   :: in_longname
     character(len=*)   :: in_units
-    character(len=128) :: output_names(200)
-    character(len=128) :: daily_mean_names(200)
-    character(len=128) :: monthly_mean_names(200)
-    character(len=128) :: diurnal_names(200)
+    character(len=256) :: output_names(200)
+    character(len=256) :: daily_mean_names(200)
+    character(len=256) :: monthly_mean_names(200)
+    character(len=256) :: diurnal_names(200)
     integer            :: num_diurnal
-    character(len=128) :: solar_noon_names(200)
-    character(len=128) :: restart_names(200)
+    character(len=256) :: solar_noon_names(200)
+    character(len=256) :: restart_names(200)
     
     allocate(indata%data (vector_length))
     indata%data       = huge(real(1.0,4))
@@ -2577,13 +2577,13 @@ contains
     character(len=*)   :: in_name
     character(len=*)   :: in_longname
     character(len=*)   :: in_units
-    character(len=128) :: output_names(200)
-    character(len=128) :: daily_mean_names(200)
-    character(len=128) :: monthly_mean_names(200)
-    character(len=128) :: diurnal_names(200)
+    character(len=256) :: output_names(200)
+    character(len=256) :: daily_mean_names(200)
+    character(len=256) :: monthly_mean_names(200)
+    character(len=256) :: diurnal_names(200)
     integer            :: num_diurnal
-    character(len=128) :: solar_noon_names(200)
-    character(len=128) :: restart_names(200)
+    character(len=256) :: solar_noon_names(200)
+    character(len=256) :: restart_names(200)
     
     allocate(indata%data (vector_length, ztop:zbot))
     indata%data       = huge(real(1.0,4))
@@ -2755,7 +2755,7 @@ contains
 
   double precision     :: now_time
   integer              :: current_mm
-  character*19         :: current_date  ! format: yyyy-mm-dd hh:nn:ss
+  character(len=19)    :: current_date  ! format: yyyy-mm-dd hh:nn:ss
   real                 :: masslai, masssai, snow_depth_meters
   integer              :: ilevel, iloc, isnow
 

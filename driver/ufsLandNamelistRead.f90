@@ -8,102 +8,104 @@ integer, parameter :: maximum_names = 200
 
 type, public :: namelist_type
 
-  character*128  :: static_file
-  character*128  :: init_file
-  character*128  :: forcing_dir
+  character(len=256)  :: static_file
+  character(len=256)  :: init_file
+  character(len=256)  :: forcing_dir
   
-  logical        :: separate_output
-  integer        :: output_frequency_s
-  character*2    :: output_hour
-  character*2    :: output_day
-  character*128  :: output_dir
-  logical        :: output_initial
+  logical             :: separate_output
+  integer             :: output_frequency_s
+  character(len=2)    :: output_hour
+  character(len=2)    :: output_day
+  character(len=256)  :: output_dir
+  logical             :: output_initial
   
-  integer        :: timestep_seconds
+  integer             :: timestep_seconds
 
-  integer        :: restart_frequency_s
-  logical        :: restart_simulation
-  character*19   :: restart_date
-  character*2    :: restart_hour
-  character*2    :: restart_day
-  character*128  :: restart_dir
+  integer             :: restart_frequency_s
+  logical             :: restart_simulation
+  character(len=19)   :: restart_date
+  character(len=2)    :: restart_hour
+  character(len=2)    :: restart_day
+  character(len=256)  :: restart_dir
   
-  character*19   :: simulation_start
-  character*19   :: simulation_end
-  character*19   :: reference_date
-  integer        :: run_timesteps
-  integer        :: restart_timesteps
-  integer        :: output_timesteps
+  character(len=19)   :: simulation_start
+  character(len=19)   :: simulation_end
+  character(len=19)   :: reference_date
+  integer             :: run_timesteps
+  integer             :: restart_timesteps
+  integer             :: output_timesteps
   
-  integer        :: location_start
-  integer        :: location_end
-  integer        :: location_length
+  integer             :: location_start
+  integer             :: location_end
+  integer             :: location_length
 
-  integer        :: subset_start
-  integer        :: subset_end
-  integer        :: subset_length
+  integer             :: subset_start
+  integer             :: subset_end
+  integer             :: subset_length
 
-  integer        :: land_model
+  integer             :: land_model
 
-  integer        :: run_days
-  integer        :: run_hours
-  integer        :: run_minutes
-  integer        :: run_seconds
+  integer             :: run_days
+  integer             :: run_hours
+  integer             :: run_minutes
+  integer             :: run_seconds
 
-  integer        :: num_soil_levels
-  integer        :: num_snow_levels
-  real           :: forcing_height
+  integer             :: num_soil_levels
+  integer             :: num_snow_levels
+  real                :: forcing_height
 
   real, allocatable, dimension(:) ::  soil_level_thickness ! soil level thicknesses [m]
   real, allocatable, dimension(:) ::  soil_level_nodes     ! soil level centroids from surface [m]
   
-  double precision :: initial_time
+  double precision    :: initial_time
 
-  integer        ::  dynamic_vegetation_option
-  integer        ::  canopy_stomatal_resistance_option
-  integer        ::  soil_wetness_option
-  integer        ::  runoff_option
-  integer        ::  surface_exchange_option
-  integer        ::  supercooled_soilwater_option
-  integer        ::  frozen_soil_adjust_option
-  integer        ::  radiative_transfer_option
-  integer        ::  snow_albedo_option
-  integer        ::  precip_partition_option
-  integer        ::  soil_temp_lower_bdy_option
-  integer        ::  soil_temp_time_scheme_option
-  integer        ::  thermal_roughness_scheme_option
-  integer        ::  surface_evap_resistance_option
-  integer        ::  glacier_option
-  integer        ::  tq_diagnostic_option
+  integer             ::  dynamic_vegetation_option
+  integer             ::  canopy_stomatal_resistance_option
+  integer             ::  soil_wetness_option
+  integer             ::  runoff_option
+  integer             ::  surface_exchange_option
+  integer             ::  supercooled_soilwater_option
+  integer             ::  frozen_soil_adjust_option
+  integer             ::  radiative_transfer_option
+  integer             ::  snow_albedo_option
+  integer             ::  precip_partition_option
+  integer             ::  soil_temp_lower_bdy_option
+  integer             ::  soil_temp_time_scheme_option
+  integer             ::  thermal_roughness_scheme_option
+  integer             ::  surface_evap_resistance_option
+  integer             ::  glacier_option
+  integer             ::  tq_diagnostic_option
   
-  integer        ::  forcing_timestep_seconds
-  character*128  ::  forcing_regrid
-  character*128  ::  forcing_regrid_weights_filename
-  character*128  ::  forcing_type
-  character*128  ::  forcing_filename
-  character*128  ::  forcing_interp_solar
-  character*128  ::  forcing_time_solar
-  character*128  ::  forcing_name_precipitation
-  character*128  ::  forcing_name_sw_radiation
-  character*128  ::  forcing_name_lw_radiation
-  character*128  ::  forcing_name_pressure
-  character*128  ::  forcing_name_specific_humidity
-  character*128  ::  forcing_name_wind_speed
-  character*128  ::  forcing_name_temperature
+  integer             ::  forcing_timestep_seconds
+  character(len=256)  ::  forcing_regrid
+  character(len=256)  ::  forcing_regrid_weights_filename
+  character(len=256)  ::  forcing_type
+  character(len=256)  ::  forcing_filename
+  character(len=256)  ::  forcing_interp_solar
+  character(len=256)  ::  forcing_time_solar
+  character(len=256)  ::  forcing_name_precipitation
+  character(len=256)  ::  forcing_name_sw_radiation
+  character(len=256)  ::  forcing_name_lw_radiation
+  character(len=256)  ::  forcing_name_pressure
+  character(len=256)  ::  forcing_name_specific_humidity
+  character(len=256)  ::  forcing_name_wind_speed
+  character(len=256)  ::  forcing_name_temperature
   
-  character*128, dimension(maximum_names)  ::  output_names
-  integer                                  ::  output_names_count
-  character*128, dimension(maximum_names)  ::  daily_mean_names
-  integer                                  ::  daily_mean_names_count
-  character*128, dimension(maximum_names)  ::  monthly_mean_names
-  integer                                  ::  monthly_mean_names_count
-  character*128, dimension(maximum_names)  ::  solar_noon_names
-  integer                                  ::  solar_noon_names_count
-  character*128, dimension(maximum_names)  ::  diurnal_names
-  integer                                  ::  diurnal_names_count
-  integer                                  ::  num_diurnal
-  character*128, dimension(maximum_names)  ::  restart_names
-  integer                                  ::  restart_names_count
+  character(len=256), dimension(maximum_names)  ::  output_names
+  integer                                       ::  output_names_count
+  character(len=256), dimension(maximum_names)  ::  daily_mean_names
+  integer                                       ::  daily_mean_names_count
+  character(len=256), dimension(maximum_names)  ::  monthly_mean_names
+  integer                                       ::  monthly_mean_names_count
+  character(len=256), dimension(maximum_names)  ::  solar_noon_names
+  integer                                       ::  solar_noon_names_count
+  character(len=256), dimension(maximum_names)  ::  diurnal_names
+  integer                                       ::  diurnal_names_count
+  integer                                       ::  num_diurnal
+  character(len=256), dimension(maximum_names)  ::  restart_names
+  integer                                       ::  restart_names_count
+
+  integer             :: print_level
   
   contains
 
@@ -119,93 +121,95 @@ contains
   
     class(namelist_type) :: this
     
-    character*128  :: static_file = ""
-    character*128  :: init_file = ""
-    character*128  :: forcing_dir = ""
+    character(len=256)   :: static_file = ""
+    character(len=256)   :: init_file = ""
+    character(len=256)   :: forcing_dir = ""
     
-    integer        :: output_frequency_s = 0
-    logical        :: separate_output = .false.
-    character*2    :: output_hour = "00"
-    character*2    :: output_day = "01"
-    character*128  :: output_dir = ""
-    logical        :: output_initial = .false.
+    integer              :: output_frequency_s = 0
+    logical              :: separate_output = .false.
+    character(len=2)     :: output_hour = "00"
+    character(len=2)     :: output_day = "01"
+    character(len=256)   :: output_dir = ""
+    logical              :: output_initial = .false.
   
-    integer        :: timestep_seconds = -999
+    integer              :: timestep_seconds = -999
 
-    integer        :: restart_frequency_s = 0
-    logical        :: restart_simulation = .false.
-    character*19   :: restart_date = ""
-    character*2    :: restart_hour = "00"
-    character*2    :: restart_day = "01"
-    character*128  :: restart_dir = ""
+    integer              :: restart_frequency_s = 0
+    logical              :: restart_simulation = .false.
+    character(len=19)    :: restart_date = ""
+    character(len=2)     :: restart_hour = "00"
+    character(len=2)     :: restart_day = "01"
+    character(len=256)   :: restart_dir = ""
   
-    character*19   :: simulation_start = ""
-    character*19   :: simulation_end = ""
-    character*19   :: reference_date = "1970-01-01 00:00:00"
+    character(len=19)    :: simulation_start = ""
+    character(len=19)    :: simulation_end = ""
+    character(len=19)    :: reference_date = "1970-01-01 00:00:00"
 
-    integer        :: run_days = -999
-    integer        :: run_hours = -999
-    integer        :: run_minutes = -999
-    integer        :: run_seconds = -999
-    integer        :: run_timesteps = -999
+    integer              :: run_days = -999
+    integer              :: run_hours = -999
+    integer              :: run_minutes = -999
+    integer              :: run_seconds = -999
+    integer              :: run_timesteps = -999
     
-    integer        :: location_start = -999
-    integer        :: location_end = -999
-    integer        :: location_length = -999
-    integer        :: subset_start = -999
-    integer        :: subset_end = -999
-    integer        :: subset_length = -999
+    integer              :: location_start = -999
+    integer              :: location_end = -999
+    integer              :: location_length = -999
+    integer              :: subset_start = -999
+    integer              :: subset_end = -999
+    integer              :: subset_length = -999
     
-    integer        :: land_model = -999
+    integer              :: land_model = -999
 
-    integer        :: num_soil_levels = -999
-    integer        :: num_snow_levels = -999
-    real           :: forcing_height = -999.
+    integer              :: num_soil_levels = -999
+    integer              :: num_snow_levels = -999
+    real                 :: forcing_height = -999.
 
     real, allocatable, dimension(:) ::  soil_level_thickness ! soil level thicknesses [m]
     real, allocatable, dimension(:) ::  soil_level_nodes     ! soil level centroids from surface [m]
     
     double precision :: run_time = -999.d0
     
-    integer        ::  dynamic_vegetation_option         = -999
-    integer        ::  canopy_stomatal_resistance_option = -999
-    integer        ::  soil_wetness_option               = -999
-    integer        ::  runoff_option                     = -999
-    integer        ::  surface_exchange_option           = -999
-    integer        ::  supercooled_soilwater_option      = -999
-    integer        ::  frozen_soil_adjust_option         = -999
-    integer        ::  radiative_transfer_option         = -999
-    integer        ::  snow_albedo_option                = -999
-    integer        ::  precip_partition_option           = -999
-    integer        ::  soil_temp_lower_bdy_option        = -999
-    integer        ::  soil_temp_time_scheme_option      = -999
-    integer        ::  thermal_roughness_scheme_option   = -999
-    integer        ::  surface_evap_resistance_option    = -999
-    integer        ::  glacier_option                    = -999
-    integer        ::  tq_diagnostic_option              = -999
+    integer              ::  dynamic_vegetation_option         = -999
+    integer              ::  canopy_stomatal_resistance_option = -999
+    integer              ::  soil_wetness_option               = -999
+    integer              ::  runoff_option                     = -999
+    integer              ::  surface_exchange_option           = -999
+    integer              ::  supercooled_soilwater_option      = -999
+    integer              ::  frozen_soil_adjust_option         = -999
+    integer              ::  radiative_transfer_option         = -999
+    integer              ::  snow_albedo_option                = -999
+    integer              ::  precip_partition_option           = -999
+    integer              ::  soil_temp_lower_bdy_option        = -999
+    integer              ::  soil_temp_time_scheme_option      = -999
+    integer              ::  thermal_roughness_scheme_option   = -999
+    integer              ::  surface_evap_resistance_option    = -999
+    integer              ::  glacier_option                    = -999
+    integer              ::  tq_diagnostic_option              = -999
 
-    integer        ::  forcing_timestep_seconds = -999
-    character*128  ::  forcing_regrid = ""
-    character*128  ::  forcing_regrid_weights_filename = ""
-    character*128  ::  forcing_type = ""
-    character*128  ::  forcing_filename = ""
-    character*128  ::  forcing_interp_solar = ""
-    character*128  ::  forcing_time_solar = ""
-    character*128  ::  forcing_name_precipitation = ""
-    character*128  ::  forcing_name_temperature = ""
-    character*128  ::  forcing_name_specific_humidity = ""
-    character*128  ::  forcing_name_wind_speed = ""
-    character*128  ::  forcing_name_pressure = ""
-    character*128  ::  forcing_name_sw_radiation = ""
-    character*128  ::  forcing_name_lw_radiation = ""
+    integer              ::  forcing_timestep_seconds = -999
+    character(len=256)   ::  forcing_regrid = ""
+    character(len=256)   ::  forcing_regrid_weights_filename = ""
+    character(len=256)   ::  forcing_type = ""
+    character(len=256)   ::  forcing_filename = ""
+    character(len=256)   ::  forcing_interp_solar = ""
+    character(len=256)   ::  forcing_time_solar = ""
+    character(len=256)   ::  forcing_name_precipitation = ""
+    character(len=256)   ::  forcing_name_temperature = ""
+    character(len=256)   ::  forcing_name_specific_humidity = ""
+    character(len=256)   ::  forcing_name_wind_speed = ""
+    character(len=256)   ::  forcing_name_pressure = ""
+    character(len=256)   ::  forcing_name_sw_radiation = ""
+    character(len=256)   ::  forcing_name_lw_radiation = ""
 
-    character*128, dimension(maximum_names)  ::  output_names = ""
-    character*128, dimension(maximum_names)  ::  daily_mean_names = ""
-    character*128, dimension(maximum_names)  ::  monthly_mean_names = ""
-    character*128, dimension(maximum_names)  ::  solar_noon_names = ""
-    character*128, dimension(maximum_names)  ::  diurnal_names = ""
-    character*128, dimension(maximum_names)  ::  restart_names = ""
-    integer                                  ::  num_diurnal = -999
+    character(len=256), dimension(maximum_names)  ::  output_names = ""
+    character(len=256), dimension(maximum_names)  ::  daily_mean_names = ""
+    character(len=256), dimension(maximum_names)  ::  monthly_mean_names = ""
+    character(len=256), dimension(maximum_names)  ::  solar_noon_names = ""
+    character(len=256), dimension(maximum_names)  ::  diurnal_names = ""
+    character(len=256), dimension(maximum_names)  ::  restart_names = ""
+    integer                                       ::  num_diurnal = -999
+
+    integer              :: print_level = 0
   
     integer, parameter :: NOAHMP_LAND_SURFACE_MODEL = 2
 
@@ -238,7 +242,7 @@ contains
 			 forcing_name_pressure          , forcing_name_sw_radiation , &
                          forcing_name_lw_radiation
     namelist / io / output_names, daily_mean_names, monthly_mean_names, solar_noon_names, &
-                    restart_names, diurnal_names
+                    restart_names, diurnal_names, print_level
     
 !---------------------------------------------------------------------
 !  read input file, part 1
@@ -342,6 +346,8 @@ contains
     this%solar_noon_names_count   = count(this%solar_noon_names /= "")
     this%diurnal_names_count      = count(this%diurnal_names /= "")
     this%restart_names_count      = count(this%restart_names /= "")
+
+    this%print_level = print_level
 
     if(this%location_start <= 0 .or. this%location_end <= 0) then
       write(*,*) "location_start = ", location_start

@@ -30,8 +30,8 @@ type, public :: static_type
   integer                               :: iswater
   integer                               :: isurban
   integer                               :: isice
-  character*100                         :: land_cover_source
-  character*100                         :: soil_class_source
+  character(len=256)                    :: land_cover_source
+  character(len=256)                    :: soil_class_source
 
   contains
 

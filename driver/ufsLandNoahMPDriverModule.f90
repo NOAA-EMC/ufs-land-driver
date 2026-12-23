@@ -28,7 +28,7 @@ subroutine ufsLandNoahMPDriverInit(namelist, static, forcing, noahmp)
   
   integer, parameter :: lsm_noahmp = 2
   integer            :: errflg                  ! CCPP error flag
-  character(len=128) :: errmsg                  ! CCPP error message
+  character(len=2048):: errmsg                  ! CCPP error message
   logical            :: do_mynnsfclay = .false. ! flag for activating mynnsfclay
   logical            :: do_mynnedmf   = .false.  ! flag for activating mynnedmf, set to true for mynn check
   real (kind=kind_phys), dimension(30) :: pores, resid
@@ -88,7 +88,7 @@ type (noahmp_restart_type)    :: restart
 
 integer          :: timestep
 double precision :: now_time
-character*19     :: now_date  ! format: yyyy-mm-dd hh:nn:ss
+character(len=19):: now_date  ! format: yyyy-mm-dd hh:nn:ss
 integer          :: now_yyyy
 
 integer                            :: itime      ! not used
