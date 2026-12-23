@@ -6,7 +6,7 @@ module ufsLandNoahMPRestartModule
 
   type, public :: noahmp_restart_type
 
-    character*256    :: filename
+    character(len=256) :: filename
 
   contains
 
@@ -32,8 +32,8 @@ contains
   type(namelist_type)  :: namelist
   type(noahmp_type)    :: noahmp
   double precision     :: now_time
-  character*19     :: nowdate    ! current date
-  integer          :: yyyy,mm,dd,hh,nn,ss
+  character(len=19)    :: nowdate    ! current date
+  integer              :: yyyy,mm,dd,hh,nn,ss
   integer :: ncid, dimid, varid, status
   integer :: dim_id_time, dim_id_loc, dim_id_soil, dim_id_snow, dim_id_snso, dim_id_date, dim_id_rad
 

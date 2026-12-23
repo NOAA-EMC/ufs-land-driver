@@ -11,7 +11,7 @@ type, public :: initial_type
   integer                            :: nlocations
   integer                            :: nlevels
   double precision                   :: time
-  character*19                       :: date
+  character(len=19)                  :: date
   real, allocatable, dimension(:)    :: latitude
   real, allocatable, dimension(:)    :: longitude
   real, allocatable, dimension(:)    :: snow_water_equivalent
@@ -26,7 +26,7 @@ type, public :: initial_type
   integer                            :: iswater
   integer                            :: isurban
   integer                            :: isice
-  character*100                      :: land_cover_source
+  character(len=256)                 :: land_cover_source
 
   contains
 

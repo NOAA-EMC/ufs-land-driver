@@ -28,7 +28,7 @@ type, public :: forcing_type
 end type forcing_type
 
   double precision                 :: last_time
-  character*19                     :: last_date  ! format: yyyy-mm-dd hh:nn:ss
+  character(len=19)                :: last_date  ! format: yyyy-mm-dd hh:nn:ss
   logical                          :: last_forcing_done
   real, allocatable, dimension(:)  :: last_temperature
   real, allocatable, dimension(:)  :: last_specific_humidity
@@ -39,7 +39,7 @@ end type forcing_type
   real, allocatable, dimension(:)  :: last_precipitation
      
   double precision                 :: next_time
-  character*19                     :: next_date  ! format: yyyy-mm-dd hh:nn:ss
+  character(len=19)                :: next_date  ! format: yyyy-mm-dd hh:nn:ss
   logical                          :: next_forcing_done
   real, allocatable, dimension(:)  :: next_temperature
   real, allocatable, dimension(:)  :: next_specific_humidity
@@ -76,7 +76,7 @@ contains
   class(forcing_type)  :: this
   type(namelist_type)  :: namelist
   
-  character*128        :: forcing_filename
+  character(len=256)   :: forcing_filename
   
   double precision     :: read_time
   
@@ -256,8 +256,8 @@ contains
   type (static_type)   :: static
   double precision     :: now_time
   
-  character*128        :: forcing_filename
-  character*19         :: now_date  ! format: yyyy-mm-dd hh:nn:ss
+  character(len=256)   :: forcing_filename
+  character(len=19)    :: now_date  ! format: yyyy-mm-dd hh:nn:ss
   
   integer :: ncid, dimid, varid, status
   integer :: times_in_file

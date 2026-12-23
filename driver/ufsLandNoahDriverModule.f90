@@ -82,7 +82,7 @@ logical, allocatable, dimension(:) :: lfake
 logical                            :: exticeden
 
 integer                            :: errflg     ! CCPP error flag
-character(len=128)                 :: errmsg     ! CCPP error message
+character(len=2048)                :: errmsg     ! CCPP error message
 
 real(kind=kind_phys), parameter :: one     = 1.0_kind_phys
 real(kind=kind_phys)            :: cpinv, hvapi
