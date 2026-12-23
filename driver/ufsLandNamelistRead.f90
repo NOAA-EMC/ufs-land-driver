@@ -104,6 +104,8 @@ type, public :: namelist_type
   integer                                       ::  num_diurnal
   character(len=256), dimension(maximum_names)  ::  restart_names
   integer                                       ::  restart_names_count
+
+  integer             :: print_level
   
   contains
 
@@ -206,6 +208,8 @@ contains
     character(len=256), dimension(maximum_names)  ::  diurnal_names = ""
     character(len=256), dimension(maximum_names)  ::  restart_names = ""
     integer                                       ::  num_diurnal = -999
+
+    integer              :: print_level = 0
   
     integer, parameter :: NOAHMP_LAND_SURFACE_MODEL = 2
 
@@ -238,7 +242,7 @@ contains
 			 forcing_name_pressure          , forcing_name_sw_radiation , &
                          forcing_name_lw_radiation
     namelist / io / output_names, daily_mean_names, monthly_mean_names, solar_noon_names, &
-                    restart_names, diurnal_names
+                    restart_names, diurnal_names, print_level
     
 !---------------------------------------------------------------------
 !  read input file, part 1
@@ -342,6 +346,8 @@ contains
     this%solar_noon_names_count   = count(this%solar_noon_names /= "")
     this%diurnal_names_count      = count(this%diurnal_names /= "")
     this%restart_names_count      = count(this%restart_names /= "")
+
+    this%print_level = print_level
 
     if(this%location_start <= 0 .or. this%location_end <= 0) then
       write(*,*) "location_start = ", location_start
